@@ -1,0 +1,63 @@
+{
+  "id": "demo",
+  "name": "Asterdale Demo Line",
+  "start": "main",
+  "systemPrompts": {
+    "welcome": "Welcome to Asterdale.",
+    "codeIntro": "To see this menu on your screen, open the visual menu and enter the code",
+    "invalid": "Sorry, that is not a valid choice.",
+    "transferFailed": "Sorry, nobody is available right now."
+  },
+  "nodes": {
+    "main": {
+      "type": "menu",
+      "title": "Main menu",
+      "prompt": "For sales, press 1. For support, press 2. For opening hours, press 3. To end the call, press 9.",
+      "options": [
+        { "key": "1", "label": "Sales", "next": "sales" },
+        { "key": "2", "label": "Support", "next": "support" },
+        { "key": "3", "label": "Opening hours", "next": "hours" },
+        { "key": "9", "label": "End call", "next": "bye" }
+      ]
+    },
+    "sales": {
+      "type": "transfer",
+      "title": "Sales",
+      "prompt": "Please hold while we connect you to sales.",
+      "endpoint": "PJSIP/1002"
+    },
+    "support": {
+      "type": "menu",
+      "title": "Support",
+      "prompt": "For billing questions, press 1. For technical support, press 2. To go back, press star.",
+      "options": [
+        { "key": "1", "label": "Billing", "next": "billing" },
+        { "key": "2", "label": "Technical support", "next": "tech" },
+        { "key": "*", "label": "Back", "next": "main" }
+      ]
+    },
+    "billing": {
+      "type": "message",
+      "title": "Billing",
+      "prompt": "You can find all your invoices online, under My Account.",
+      "next": "support"
+    },
+    "tech": {
+      "type": "transfer",
+      "title": "Technical support",
+      "prompt": "Please hold while we connect you to technical support.",
+      "endpoint": "PJSIP/1002"
+    },
+    "hours": {
+      "type": "message",
+      "title": "Opening hours",
+      "prompt": "We are open Monday to Friday, from eight in the morning to five in the afternoon.",
+      "next": "main"
+    },
+    "bye": {
+      "type": "hangup",
+      "title": "Goodbye",
+      "prompt": "Thank you for calling. Goodbye."
+    }
+  }
+}

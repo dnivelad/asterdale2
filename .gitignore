@@ -55,3 +55,8 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Visual IVR
+# Generated prompts (rebuilt from flows/*.json at server startup)
+docker/asterisk/sounds/
+.env

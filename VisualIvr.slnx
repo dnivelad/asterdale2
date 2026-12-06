@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VisualIvr.Core/VisualIvr.Core.csproj" />
+    <Project Path="src/VisualIvr.Server/VisualIvr.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VisualIvr.Core.Tests/VisualIvr.Core.Tests.csproj" />
+  </Folder>
+</Solution>

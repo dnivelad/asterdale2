@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f3d3e">
+  <title>Visual IVR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <span class="brand">Asterdale <strong>Visual IVR</strong></span>
+    <span id="conn" class="conn" title="Connection to server">offline</span>
+  </header>
+
+  <main>
+    <!-- Step 1: link the screen to the call -->
+    <section id="join" class="panel">
+      <h1>Follow your call on screen</h1>
+      <p class="muted">Call <strong>700</strong>. The menu reads out a 4-digit code; enter it here.</p>
+      <form id="join-form" autocomplete="off">
+        <input id="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="0000" aria-label="Access code" required>
+        <button type="submit" class="primary">Show my menu</button>
+      </form>
+      <p id="join-error" class="error" role="alert" hidden></p>
+    </section>
+
+    <!-- Step 2: the live menu -->
+    <section id="call" class="panel" hidden>
+      <div class="call-head">
+        <div>
+          <div id="flow-name" class="muted small"></div>
+          <h1 id="node-title"></h1>
+        </div>
+        <span id="status" class="status"></span>
+      </div>
+
+      <p id="notice" class="notice" role="status" hidden></p>
+
+      <div id="menu">
+        <ul id="options" class="options"></ul>
+        <details class="spoken">
+          <summary>What you hear</summary>
+          <p id="node-prompt"></p>
+          <button id="repeat" type="button" class="link">Repeat on my phone</button>
+        </details>
+      </div>
+
+      <div id="waiting" class="waiting" hidden>
+        <div class="pulse" aria-hidden="true"></div>
+        <p id="waiting-text"></p>
+      </div>
+
+      <div id="ended" class="ended" hidden>
+        <p>This call has ended.</p>
+        <button id="restart" type="button" class="primary">Enter another code</button>
+      </div>
+
+      <h2 class="small muted">Your path</h2>
+      <ol id="history" class="history"></ol>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

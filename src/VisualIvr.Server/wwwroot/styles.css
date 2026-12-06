@@ -1,0 +1,172 @@
+:root {
+  --bg: #f4f6f5;
+  --panel: #ffffff;
+  --ink: #14201f;
+  --muted: #5c6b69;
+  --line: #dde4e2;
+  --brand: #0f3d3e;
+  --accent: #1f7a6d;
+  --accent-ink: #ffffff;
+  --warn: #8a5a00;
+  --warn-bg: #fff4dc;
+  --error: #a3261c;
+  --radius: 14px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1413;
+    --panel: #151f1e;
+    --ink: #e7eeec;
+    --muted: #93a3a0;
+    --line: #26332f;
+    --brand: #0a2a2b;
+    --accent: #3fae9c;
+    --accent-ink: #062320;
+    --warn: #f0c36b;
+    --warn-bg: #2c2412;
+    --error: #ff8a7f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  padding-top: max(14px, env(safe-area-inset-top));
+  background: var(--brand);
+  color: #e7f2ef;
+}
+.brand strong { font-weight: 650; }
+
+.conn { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #ffffff22; }
+.conn[data-state="online"]::before { content: "● "; color: #6fe0b8; }
+.conn[data-state="reconnecting"]::before { content: "● "; color: #f0c36b; }
+.conn[data-state="offline"]::before { content: "● "; color: #ff8a7f; }
+
+main { max-width: 520px; margin: 0 auto; padding: 20px 16px 40px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+}
+
+h1 { font-size: 22px; margin: 0 0 6px; line-height: 1.25; }
+h2 { margin: 24px 0 8px; font-weight: 600; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.error { color: var(--error); margin: 12px 0 0; }
+
+form { display: flex; gap: 10px; margin-top: 16px; }
+#code {
+  flex: 1;
+  min-width: 0;
+  font-size: 28px;
+  letter-spacing: 0.35em;
+  text-align: center;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.55; }
+.primary {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.link { border: 0; background: none; color: var(--accent); padding: 0; text-decoration: underline; }
+
+.call-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.status {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.status[data-status="connectedToAgent"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+
+.notice { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 12px; margin: 14px 0 0; }
+
+.options { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.options button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color 0.15s, transform 0.05s;
+}
+.options button:not(:disabled):hover { border-color: var(--accent); }
+.options button:not(:disabled):active { transform: scale(0.99); }
+.options .key {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.options .label { font-size: 17px; font-weight: 550; }
+
+.spoken { margin-top: 16px; color: var(--muted); font-size: 14px; }
+.spoken summary { cursor: pointer; }
+.spoken p { margin: 8px 0; }
+
+.waiting { text-align: center; padding: 26px 0 8px; }
+.pulse {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.6s ease-out infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); }
+  100% { box-shadow: 0 0 0 22px transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+
+.ended { text-align: center; padding: 16px 0 4px; }
+
+.history { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+.history li { margin: 2px 0; }
+.history .via {
+  margin-left: 8px;
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
